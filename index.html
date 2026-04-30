@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KickStart Sports Academy — Where Champions Begin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD600;
+    --orange: #FF6B1A;
+    --navy: #0A1628;
+    --blue: #1A3A6B;
+    --white: #FFFFFF;
+    --light: #F5F7FA;
+    --gray: #8898AA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(255,214,0,0.15);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 2px;
+    color: var(--yellow);
+  }
+  .logo span { color: var(--white); }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a {
+    text-decoration: none; color: rgba(255,255,255,0.8);
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--yellow); }
+  .nav-cta {
+    background: var(--yellow); color: var(--navy);
+    padding: 10px 24px; border-radius: 50px;
+    font-weight: 900; font-size: 0.85rem; text-transform: uppercase;
+    text-decoration: none; letter-spacing: 1px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,214,0,0.4); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1f3c 60%, #0A1628 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(255,107,26,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -150px; left: 30%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,214,0,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,214,0,0.12); border: 1px solid rgba(255,214,0,0.3);
+    padding: 8px 18px; border-radius: 50px;
+    font-size: 0.82rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--yellow);
+    margin-bottom: 24px;
+    animation: fadeUp .6s ease both;
+  }
+  .badge::before { content: '⚡'; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.95; letter-spacing: 2px;
+    margin-bottom: 24px;
+    animation: fadeUp .7s ease .1s both;
+  }
+  h1 .accent { color: var(--yellow); }
+  h1 .stroke {
+    -webkit-text-stroke: 2px var(--orange);
+    color: transparent;
+  }
+  .hero p {
+    font-size: 1.15rem; line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    max-width: 480px; margin-bottom: 36px;
+    animation: fadeUp .7s ease .2s both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp .7s ease .3s both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), #ff4400);
+    color: white; padding: 16px 36px;
+    border-radius: 50px; font-weight: 900;
+    font-size: 1rem; text-decoration: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 30px rgba(255,107,26,0.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(255,107,26,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.2);
+    color: white; padding: 16px 36px;
+    border-radius: 50px; font-weight: 800;
+    font-size: 1rem; text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+
+  .hero-stats {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 20px;
+    z-index: 2;
+    animation: fadeLeft .8s ease .4s both;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 24px 28px;
+    text-align: center; backdrop-filter: blur(10px);
+  }
+  .stat-card .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--yellow); line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.6);
+    font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* Floating shapes */
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+  .shape-1 { width: 80px; height: 80px; background: var(--yellow); opacity: 0.08; top: 20%; left: 45%; animation-delay: 0s; }
+  .shape-2 { width: 50px; height: 50px; background: var(--orange); opacity: 0.12; top: 60%; left: 55%; animation-delay: 2s; }
+  .shape-3 { width: 120px; height: 120px; background: var(--blue); opacity: 0.2; bottom: 10%; right: 20%; animation-delay: 4s; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+
+  /* ── SPORTS ── */
+  .sports {
+    background: var(--light);
+    padding: 90px 5%;
+  }
+  .section-tag {
+    font-size: 0.8rem; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--navy);
+    line-height: 1; margin-bottom: 48px;
+  }
+  .sports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+  .sport-card {
+    background: var(--white);
+    border-radius: 24px; padding: 32px 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    position: relative; overflow: hidden;
+  }
+  .sport-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    opacity: 0; transition: opacity .25s;
+  }
+  .sport-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(255,107,26,0.2); }
+  .sport-card:hover::before { opacity: 1; }
+  .sport-card:hover .sport-icon, .sport-card:hover .sport-name { color: var(--navy); position: relative; z-index: 1; }
+  .sport-icon { font-size: 3rem; margin-bottom: 12px; display: block; position: relative; z-index: 1; }
+  .sport-name {
+    font-weight: 900; font-size: 1rem;
+    color: var(--navy); text-transform: uppercase;
+    letter-spacing: 1px; position: relative; z-index: 1;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 90px 5%;
+    background: var(--navy);
+  }
+  .how .section-title { color: var(--white); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px; margin-top: 0;
+  }
+  .step {
+    position: relative;
+    padding: 36px 28px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    transition: border-color .25s, transform .25s;
+  }
+  .step:hover { border-color: var(--yellow); transform: translateY(-4px); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem; line-height: 1;
+    color: rgba(255,214,0,0.12);
+    position: absolute; top: 16px; right: 20px;
+  }
+  .step-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+  .step h3 {
+    font-size: 1.1rem; font-weight: 900;
+    margin-bottom: 10px; letter-spacing: 0.5px;
+  }
+  .step p { font-size: 0.92rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 90px 5%;
+    background: #0d1f3c;
+  }
+  .services .section-title { color: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .service-card {
+    border-radius: 24px; overflow: hidden;
+    position: relative;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 36px 32px;
+    transition: transform .25s, border-color .25s;
+  }
+  .service-card:hover { transform: translateY(-5px); border-color: var(--orange); }
+  .service-card .icon-wrap {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin-bottom: 20px;
+  }
+  .service-card h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 12px; }
+  .service-card p { font-size: 0.93rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+  .service-tag {
+    display: inline-block;
+    background: rgba(255,214,0,0.12);
+    color: var(--yellow);
+    font-size: 0.75rem; font-weight: 800;
+    padding: 4px 12px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: 1px;
+    margin-top: 16px;
+  }
+
+  /* ── AUTOMATION ── */
+  .automation {
+    padding: 90px 5%;
+    background: var(--light);
+  }
+  .automation .section-title { color: var(--navy); }
+  .auto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px; align-items: center;
+  }
+  .auto-features { display: flex; flex-direction: column; gap: 20px; }
+  .auto-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    transition: transform .2s;
+  }
+  .auto-item:hover { transform: translateX(6px); }
+  .auto-icon {
+    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .auto-item h4 { font-weight: 900; font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+  .auto-item p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+  .auto-visual {
+    background: var(--navy);
+    border-radius: 28px;
+    padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .auto-visual::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,214,0,0.15), transparent);
+    border-radius: 50%;
+  }
+  .flow-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 12px;
+  }
+  .flow-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .flow-dot.green { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+  .flow-dot.yellow { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+  .flow-dot.orange { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+  .flow-text { font-size: 0.88rem; color: rgba(255,255,255,0.8); font-weight: 700; }
+  .flow-badge {
+    margin-left: auto;
+    font-size: 0.7rem; font-weight: 800; padding: 3px 10px;
+    border-radius: 50px; letter-spacing: 0.5px;
+  }
+  .flow-badge.live { background: rgba(34,197,94,0.15); color: #22c55e; }
+  .flow-badge.ai { background: rgba(255,214,0,0.15); color: var(--yellow); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 90px 5%;
+    background: var(--navy);
+  }
+  .testimonials .section-title { color: var(--white); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 32px;
+    transition: border-color .25s;
+  }
+  .testi-card:hover { border-color: rgba(255,214,0,0.3); }
+  .stars { font-size: 1.1rem; margin-bottom: 16px; }
+  .testi-card blockquote {
+    font-size: 0.97rem; line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    font-style: italic; margin-bottom: 20px;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+  }
+  .author-name { font-weight: 900; font-size: 0.95rem; }
+  .author-role { font-size: 0.8rem; color: var(--gray); }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 90px 5%;
+    background: var(--light);
+  }
+  .contact .section-title { color: var(--navy); }
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px; align-items: start;
+  }
+  .contact-info h3 { font-size: 1.5rem; font-weight: 900; color: var(--navy); margin-bottom: 16px; }
+  .contact-info p { font-size: 0.97rem; color: var(--gray); line-height: 1.7; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 16px;
+  }
+  .contact-detail .ico {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--orange), var(--yellow));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .contact-detail span { font-weight: 700; color: var(--navy); font-size: 0.97rem; }
+
+  /* Form */
+  .form-card {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+  .form-card h3 { font-size: 1.4rem; font-weight: 900; color: var(--navy); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-weight: 800; font-size: 0.85rem;
+    color: var(--navy); margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 14px 18px;
+    border: 2px solid #E5E9F0;
+    border-radius: 14px; font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem; color: var(--navy);
+    background: var(--light);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--orange); background: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--orange), #ff4400);
+    color: white; border: none; padding: 17px;
+    border-radius: 14px; font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem; font-weight: 900;
+    cursor: pointer; letter-spacing: 0.5px;
+    box-shadow: 0 8px 24px rgba(255,107,26,0.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255,107,26,0.45); }
+  .form-note {
+    font-size: 0.8rem; color: var(--gray); text-align: center;
+    margin-top: 14px;
+  }
+  .success-msg {
+    display: none;
+    background: rgba(34,197,94,0.1); border: 2px solid #22c55e;
+    border-radius: 14px; padding: 20px; text-align: center;
+    color: #16a34a; font-weight: 800; margin-top: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 48px 5% 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 28px;
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 0.9rem; font-weight: 700;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.85rem; color: rgba(255,255,255,0.35); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-stats { display: none; }
+    .auto-grid { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    nav ul { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 20px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Kick<span>Start</span></div>
+  <ul>
+    <li><a href="#sports">Sports</a></li>
+    <li><a href="#services">Programs</a></li>
+    <li><a href="#automation">Smart Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Trial Class</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+
+  <div class="hero-content">
+    <div class="badge">Ages 5–16 · All Skill Levels</div>
+    <h1>Where <span class="accent">Future</span><br><span class="stroke">Champions</span><br>Are Made</h1>
+    <p>Professional sports coaching tailored for kids. From first steps to competitive play — we track every milestone, automate progress reports, and keep parents always in the loop.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">🏅 Book Free Trial</a>
+      <a href="#services" class="btn-secondary">Explore Programs →</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">500+</div>
+      <div class="label">Young Athletes</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">12</div>
+      <div class="label">Sports Offered</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">98%</div>
+      <div class="label">Parent Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="sports" id="sports">
+  <div class="section-tag">What We Offer</div>
+  <div class="section-title">Choose Your Sport</div>
+  <div class="sports-grid">
+    <div class="sport-card"><span class="sport-icon">⚽</span><div class="sport-name">Football</div></div>
+    <div class="sport-card"><span class="sport-icon">🏀</span><div class="sport-name">Basketball</div></div>
+    <div class="sport-card"><span class="sport-icon">🎾</span><div class="sport-name">Tennis</div></div>
+    <div class="sport-card"><span class="sport-icon">🏊</span><div class="sport-name">Swimming</div></div>
+    <div class="sport-card"><span class="sport-icon">🥋</span><div class="sport-name">Martial Arts</div></div>
+    <div class="sport-card"><span class="sport-icon">🏋️</span><div class="sport-name">Gymnastics</div></div>
+    <div class="sport-card"><span class="sport-icon">🏐</span><div class="sport-name">Volleyball</div></div>
+    <div class="sport-card"><span class="sport-icon">🏒</span><div class="sport-name">Hockey</div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-tag">Simple Process</div>
+  <div class="section-title">How It Works</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <span class="step-icon">📝</span>
+      <h3>Book a Trial Class</h3>
+      <p>Fill out a quick form. We check availability and confirm your slot with everything you need to know before arriving.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <span class="step-icon">🧑‍🤝‍🧑</span>
+      <h3>Meet Your Coach</h3>
+      <p>Your coach gets a full briefing on your child's profile, goals, and any special considerations before day one.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <span class="step-icon">📈</span>
+      <h3>Track Progress</h3>
+      <p>Monthly AI-generated progress reports are sent directly to parents. Celebrate wins and address gaps early.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <span class="step-icon">🏆</span>
+      <h3>Level Up</h3>
+      <p>As skills develop, your child advances through our structured tiers — from Beginner to Advanced to Competitive.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">Our Programs</div>
+  <div class="section-title">Built for Every Kid</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon-wrap">🌱</div>
+      <h3>Junior Starters</h3>
+      <p>Ages 5–8. Fun-first introduction to sports fundamentals — motor skills, coordination, teamwork. Small groups, high energy.</p>
+      <div class="service-tag">Ages 5–8</div>
+    </div>
+    <div class="service-card">
+      <div class="icon-wrap">⚡</div>
+      <h3>Development Track</h3>
+      <p>Ages 9–12. Sport-specific skills, tactics, and competition prep. Structured classes with weekly performance checkpoints.</p>
+      <div class="service-tag">Ages 9–12</div>
+    </div>
+    <div class="service-card">
+      <div class="icon-wrap">🏆</div>
+      <h3>Elite Program</h3>
+      <p>Ages 13–16. For serious young athletes. Intensive training, tournament participation, and college prep pathway.</p>
+      <div class="service-tag">Ages 13–16</div>
+    </div>
+    <div class="service-card">
+      <div class="icon-wrap">☀️</div>
+      <h3>Summer Camps</h3>
+      <p>Immersive week-long camps during school holidays. Multi-sport days, team challenges, and coaching from top specialists.</p>
+      <div class="service-tag">Seasonal</div>
+    </div>
+    <div class="service-card">
+      <div class="icon-wrap">👤</div>
+      <h3>Private Coaching</h3>
+      <p>One-on-one sessions with a dedicated coach. Fully tailored to your child's pace, goals, and schedule.</p>
+      <div class="service-tag">1-on-1</div>
+    </div>
+    <div class="service-card">
+      <div class="icon-wrap">🤝</div>
+      <h3>School Partnerships</h3>
+      <p>We bring our programs directly to schools. PE enrichment, after-school clubs, and teacher training included.</p>
+      <div class="service-tag">B2B</div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATION -->
+<section class="automation" id="automation">
+  <div class="section-tag">Smart Features</div>
+  <div class="section-title" style="color:var(--navy)">Powered by Smart Automation</div>
+  <div class="auto-grid">
+    <div class="auto-features">
+      <div class="auto-item">
+        <div class="auto-icon">📲</div>
+        <div>
+          <h4>Instant Booking Confirmations</h4>
+          <p>Trial class booked → instant WhatsApp confirmation + what-to-bring checklist sent to parents automatically.</p>
+        </div>
+      </div>
+      <div class="auto-item">
+        <div class="auto-icon">🔔</div>
+        <div>
+          <h4>Smart Reminders</h4>
+          <p>24-hour reminders to parents before each class. Coaches are briefed on new students automatically.</p>
+        </div>
+      </div>
+      <div class="auto-item">
+        <div class="auto-icon">📊</div>
+        <div>
+          <h4>AI Progress Reports</h4>
+          <p>Monthly AI-generated performance reports per child are sent straight to parents' email.</p>
+        </div>
+      </div>
+      <div class="auto-item">
+        <div class="auto-icon">🔄</div>
+        <div>
+          <h4>Absence Recovery</h4>
+          <p>If a child misses class, catch-up options and make-up session offers go to parents within the hour.</p>
+        </div>
+      </div>
+      <div class="auto-item">
+        <div class="auto-icon">🏕️</div>
+        <div>
+          <h4>Summer Camp Waitlist</h4>
+          <p>Camp spots fill up fast. Automated waitlist management offers slots to next-in-line instantly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="auto-visual">
+      <p style="font-size:0.8rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:20px;">Live Automation Status</p>
+      <div class="flow-item">
+        <div class="flow-dot green"></div>
+        <div class="flow-text">Trial Booking Form → WhatsApp Confirmation</div>
+        <div class="flow-badge live">LIVE</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot green"></div>
+        <div class="flow-text">24h Parent Reminder → Coach Brief</div>
+        <div class="flow-badge live">LIVE</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot yellow"></div>
+        <div class="flow-text">Absence Detected → Catch-Up Message</div>
+        <div class="flow-badge live">LIVE</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot yellow"></div>
+        <div class="flow-text">Monthly Progress → AI Report → Parent Email</div>
+        <div class="flow-badge ai">AI ✦</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-dot orange"></div>
+        <div class="flow-text">Summer Camp Waitlist → Auto Slot Offer</div>
+        <div class="flow-badge live">LIVE</div>
+      </div>
+      <div style="margin-top:24px;padding:18px;background:rgba(255,214,0,0.06);border:1px solid rgba(255,214,0,0.15);border-radius:14px;">
+        <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-bottom:6px;">Powered by</p>
+        <p style="font-weight:900;font-size:1rem;color:var(--yellow);">n8n · Google Calendar · WhatsApp API · OpenAI · Airtable</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-tag">Parent Reviews</div>
+  <div class="section-title">What Parents Say</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <blockquote>"My son has completely transformed. He used to be shy and now he's team captain. The monthly reports keep me fully updated on his progress."</blockquote>
+      <div class="testi-author">
+        <div class="avatar">👩</div>
+        <div><div class="author-name">Sarah M.</div><div class="author-role">Parent of 10-year-old</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <blockquote>"The booking system is seamless. I get WhatsApp reminders before every class and I love that the coach already knows my daughter before the first session."</blockquote>
+      <div class="testi-author">
+        <div class="avatar">👨</div>
+        <div><div class="author-name">Daniel K.</div><div class="author-role">Parent of 8-year-old</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <blockquote>"We joined the summer camp and our twins didn't want to leave. When they missed a session, we got a message the same day with options. Really impressive."</blockquote>
+      <div class="testi-author">
+        <div class="avatar">👩</div>
+        <div><div class="author-name">Aisha T.</div><div class="author-role">Parent of twins, age 12</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING FORM -->
+<section class="contact" id="contact">
+  <div class="section-tag">Get Started</div>
+  <div class="section-title" style="color:var(--navy)">Book a Free Trial Class</div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Come See Us in Action</h3>
+      <p>The best way to know if KickStart is the right fit is to try it — completely free, no commitment required. Fill out the form and we'll confirm your trial within 2 hours.</p>
+      <div class="contact-detail">
+        <div class="ico">📍</div>
+        <span>123 Sports Complex Ave, Main Arena Block B</span>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">📞</div>
+        <span>+7 (700) 000-00-00</span>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">✉️</div>
+        <span>hello@kickstartacademy.com</span>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">🕐</div>
+        <span>Mon–Sat: 8:00 AM – 8:00 PM</span>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Trial Class Registration</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent's Name</label>
+          <input type="text" id="parentName" placeholder="e.g. Anna Smith">
+        </div>
+        <div class="form-group">
+          <label>Child's Name</label>
+          <input type="text" id="childName" placeholder="e.g. Max">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Child's Age</label>
+          <select id="childAge">
+            <option value="">Select age</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option><option>11</option><option>12</option>
+            <option>13</option><option>14</option><option>15</option><option>16</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sport of Interest</label>
+          <select id="sport">
+            <option value="">Choose sport</option>
+            <option>Football</option><option>Basketball</option><option>Tennis</option>
+            <option>Swimming</option><option>Martial Arts</option><option>Gymnastics</option>
+            <option>Volleyball</option><option>Hockey</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>WhatsApp / Phone Number</label>
+        <input type="tel" id="phone" placeholder="+7 (700) ...">
+      </div>
+      <div class="form-group">
+        <label>Preferred Trial Date</label>
+        <input type="date" id="trialDate">
+      </div>
+      <div class="form-group">
+        <label>Any notes for the coach? (optional)</label>
+        <textarea id="notes" placeholder="Allergies, injuries, experience level..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">⚡ Confirm My Free Trial</button>
+      <div class="success-msg" id="successMsg">
+        🎉 Awesome! We've received your request.<br>
+        You'll get a WhatsApp confirmation within 2 hours. See you on the field!
+      </div>
+      <p class="form-note">🔒 No payment required. Free trial, no strings attached.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="logo" style="font-size:1.8rem;">Kick<span>Start</span> Sports Academy</div>
+    <div class="footer-links">
+      <a href="#sports">Sports</a>
+      <a href="#services">Programs</a>
+      <a href="#automation">Smart Tools</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 KickStart Sports Academy. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,0.25);font-size:0.8rem;">Built with n8n automation · Alpha Education Final Project · Topic 40</p>
+  </div>
+</footer>
+
+<script>
+ async function submitForm() {
+    const parentName = document.getElementById('parentName').value.trim();
+    const childName = document.getElementById('childName').value.trim();
+    const childAge = document.getElementById('childAge').value;
+    const sportType = document.getElementById('sport').value;
+    const parentPhone = document.getElementById('phone').value.trim();
+    const preferredDate = document.getElementById('trialDate').value;
+
+    // Проверка заполнения
+    if (!parentName || !childName || !childAge || !sportType || !parentPhone || !preferredDate) {
+      alert('Пожалуйста, заполните все поля, включая дату.');
+      return;
+    }
+
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'Отправка...';
+    btn.disabled = true;
+
+    // Данные для n8n
+    const payload = {
+      parent_name: parentName,
+      child_name: childName,
+      child_age: childAge,
+      sport_type: sportType,
+      parent_phone: parentPhone,
+      preferred_date: preferredDate,
+      preferred_time: "12:00" // Можно добавить поле времени в HTML или оставить статичным
+    };
+
+    try {
+      // ЗАМЕНИ ССЫЛКУ НИЖЕ НА СВОЙ WEBHOOK URL ИЗ N8N
+      const response = await fetch('https://ai.mnu.kz/webhook/kids-sports-registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        document.getElementById('successMsg').style.display = 'block';
+        btn.textContent = '✓ Заявка отправлена!';
+        btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+      } else {
+        throw new Error('Ошибка сервера');
+      }
+    } catch (error) {
+      alert('Произошла ошибка при отправке. Попробуйте позже.');
+      btn.textContent = 'Ошибка';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
